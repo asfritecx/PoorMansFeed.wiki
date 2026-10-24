@@ -2,6 +2,8 @@
 
 **Settings** is at the foot of the list on the left, with the gear icon. On macOS, **Settings…** in the app menu opens it too. The page has three parts.
 
+![The Settings page's Write feed section with both feed types ticked, an example location and Deny with status 403](images/settings-write-feed.png)
+
 **Options**, saved with **Save settings** (**Revert** goes back to what is saved):
 
 - **Write feed**: the feed types that **Write feed** and **Export** write, **Fortigate threat feeds, in the fortigate folder** and **ModSecurity IP lists, in the modsecurity folder**. Each feed is written once for every type ticked. A new install starts with neither ticked, and an update from an earlier version keeps FortiGate ticked. Under ModSecurity, and open to edits only while it is ticked (see [Using a list with ModSecurity](Using-a-list-with-ModSecurity)):

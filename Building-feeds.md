@@ -22,6 +22,8 @@ Google Cloud Lookup reads the ranges from `https://www.gstatic.com/ipranges/clou
 
 A family with no ranges writes no file. IPv6 ranges are left out when IPv6 is off in Settings.
 
+![Google Cloud Lookup for europe-west2 after Check ranges, with example rows Confirmed, Mixed and Not in IPinfo](images/google-cloud-lookup.png)
+
 ## From Azure service tags
 
 Azure Lookup builds the same kind of feed from Microsoft's service tags file, which Microsoft publishes weekly.
@@ -46,6 +48,8 @@ AWS Lookup builds the same kind of feed from AWS's `ip-ranges.json`, the file AW
 
 **AbuseIPDB Blacklist** keeps a rolling list of the addresses AbuseIPDB's blacklist has named, and writes a feed from it. It uses the same API key as **Check AbuseIPDB**, and asks for one when none is saved or AbuseIPDB doesn't accept it.
 
+![The AbuseIPDB Blacklist page with example data: the facts row, the buttons and the offending networks by AS](images/abuseipdb-blacklist.png)
+
 - **Download blacklist** downloads the free blacklist (the 10,000 most reported addresses) and adds it to the list on this computer, without duplicates. With **Include IPv6 networks** off in Settings, it asks for IPv4 addresses only, so all 10,000 are IPv4. The free plan allows 5 downloads a day. The page shows how many are left; when none are, it says when the next can be sent, and pressing the button sends nothing.
 - **Write feed** writes `fortigate/AbuseIPDB_rolling_ipv4.txt` and `fortigate/AbuseIPDB_rolling_ipv6.txt`: the addresses listed in the days before the last download, as many days as Settings sets (30 by default), less every address your exceptions cover, and at most 131,072 a file (the most recently listed are kept). When a family has no addresses and its file exists, the file is rewritten with none, so a FortiGate or ModSecurity that reads it follows the list down to empty. With IPv6 off, an existing IPv6 file is emptied.
 - **Empty feed**, after a confirmation, rewrites the feed files that exist with no addresses and keeps the list; the next **Write feed** fills them again. It empties the files in both `fortigate/` and `modsecurity/`, whatever is ticked, so to retire the list of a type you unticked, press **Empty feed** and then **Write feed**, which fills the ticked type's files again. **Clear list**, after a confirmation, removes every downloaded address from this computer; the download count, the API key and the feed files are kept.
@@ -61,6 +65,8 @@ Before an export or a feed is written, networks broader than the thresholds are 
 ## Exceptions
 
 **Exceptions**, on the **Settings** page, holds networks that no feed may block, such as your offices, payment providers, uptime monitors and partners. Type a network (`203.0.113.0/24`) or a single address (`203.0.113.7`) and a note on why, choose **Add**, then **Save exceptions**. A network typed with host bits set, such as `203.0.113.7/24`, is added as `203.0.113.0/24`, and the page says so.
+
+![The Settings page's Exceptions section with the network and note boxes and four example exceptions](images/settings-exceptions.png)
 
 - Every feed, FortiGate or ModSecurity, from an ASN, a cloud provider or the AbuseIPDB blacklist, has the exceptions cut out before it is written (the AbuseIPDB feed leaves out each address an exception covers). A range that holds an exception is replaced, in its place in the feed, by the fewest networks that cover the rest of it (a `/16` less one address is 16 networks). A range that an exception covers is left out. The ASN report and the AbuseIPDB offending networks still list everything.
 - A feed that exceptions changed says so in its header, for example `# Exceptions: 2 ranges cut, 1 removed`, and the line under the results says how many were cut or removed. A feed that no exception touched is written exactly as it would be without them.

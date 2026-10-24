@@ -1,3 +1,5 @@
+![PoorMansFeed: build your own IP threat feeds from freely available data, beside IPInfo Lookup with example data](https://raw.githubusercontent.com/wiki/asfritecx/PoorMansFeed/images/banner.png)
+
 How to use PoorMansFeed, the desktop app that builds IP threat feeds for FortiGate and ModSecurity from freely available data. These pages describe the latest [release](https://github.com/asfritecx/PoorMansFeed/releases/latest).
 
 What the app is, what it needs, how to install it, how to open it the first time and the code signing policy are in the [README](https://github.com/asfritecx/PoorMansFeed#readme).

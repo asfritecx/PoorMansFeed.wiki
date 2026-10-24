@@ -8,6 +8,8 @@ Addresses are read only in their plain form. A legacy form such as `010.0.0.1` o
 
 The list shows up to 300 networks. The summary above it gives the full count.
 
+![IPInfo Lookup after a search for AS64496, with its example networks, results buttons and summary](images/searching-asn.png)
+
 Right-click a result (on a Mac, click with two fingers) to open the searched address or AS on ipinfo.io, or the address on AbuseIPDB's website, in your browser. Both websites are free to use. The address items can be chosen only for a public address, and nothing leaves the app until you pick one.
 
 ## Checking an address with AbuseIPDB

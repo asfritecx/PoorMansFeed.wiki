@@ -4,6 +4,9 @@ ModSecurity v3 with nginx and ModSecurity v2.9 with Apache read a list through t
 2. In **Where your server reads the lists**, enter the folder on the web server that will hold the lists, starting with `/` (such as `/etc/modsecurity/lists`), or a link starting with `https://`. A link may carry a read-only SAS for one Azure Blob Storage container or directory (`sp=r` or `rl`, `sr=c` or `d`), with its expiry (`se`) in the link. The note under the box says why a location can't be used, or when the link's SAS expires, and warns from 14 days before it does.
 3. Choose the **Rule action**, **Log only** (the default), **Deny with status 403** or **Close with no reply (444)**, and the **First rule id for new lists** (10,000 by default, up to 99,999), then choose **Save settings**.
 4. Write the feed. Once a write has made ModSecurity lists, **ModSecurity rules…** shows beside the results: on **IPInfo Lookup** after **Export**, and on the cloud pages and **AbuseIPDB Blacklist** after **Write feed**. It opens a dialog with one rule per list, built from the saved location and action, and **Copy** puts them on the clipboard. You can try another location or action in the dialog; nothing there is saved.
+
+   ![The ModSecurity rules dialog with two example lists, rule ids 10000 and 10001, the location, action and rules](images/modsecurity-rules.png)
+
 5. Copy the lists from the `modsecurity/` folder to that folder on the server, or publish them at the link.
 6. Put the rules in a file and load it once, with `modsecurity_rules_file` on nginx or `Include` on Apache. Never paste them inline into the server configuration: each rule's message is quoted, and inside nginx's `modsecurity_rules '...'` the quote ends the string.
 7. Reload the server: `nginx -s reload`, or `apachectl graceful` on Apache. The server reads the lists only when it starts and when it reloads, so reload it after each write. A reload that a list fails is refused, and the old lists stay in use.
