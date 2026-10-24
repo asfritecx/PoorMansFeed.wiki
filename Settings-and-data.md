@@ -2,7 +2,7 @@
 
 **Settings** is at the foot of the list on the left, with the gear icon. On macOS, **Settings…** in the app menu opens it too. The page has three parts.
 
-![The Settings page's Write feed section with both feed types ticked, an example location and Deny with status 403](images/settings-write-feed.png)
+![The Settings page's Write feed section with both feed types ticked, an example location, Deny with status 403 and the first rule id 10000](images/settings-write-feed.png)
 
 **Options**, saved with **Save settings** (**Revert** goes back to what is saved):
 
