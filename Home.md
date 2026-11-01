@@ -4,8 +4,10 @@ How to use PoorMansFeed, the desktop app that builds IP threat feeds for FortiGa
 
 What the app is, what it needs, how to install it, how to open it the first time and the code signing policy are in the [README](https://github.com/asfritecx/PoorMansFeed#readme).
 
-- [Searching](Searching): lookups by ASN or address, and checking an address with AbuseIPDB
+- [Searching](Searching): lookups by ASN or address, checking an address with AbuseIPDB, and keeping the dataset up to date
+- [Finding an address in cloud ranges](Finding-an-address-in-cloud-ranges): which saved Google Cloud, Azure or AWS range holds an address
 - [Building feeds](Building-feeds): feeds from an ASN, Google Cloud, Azure, AWS and the AbuseIPDB blacklist, large ranges, exceptions and the export folder
+- [Keeping feeds current](Keeping-feeds-current): saved feeds, retiring a feed, Refresh all and its timer, and the change history
 - [Using a feed on a FortiGate](Using-a-feed-on-a-FortiGate): serving a feed and adding it as an external connector
 - [Using a list with ModSecurity](Using-a-list-with-ModSecurity): the lists, the rules that load them, and what to know on nginx and Apache
 - [Settings and data](Settings-and-data): every setting, where the app keeps its data, and what to do if the settings file can't be opened
