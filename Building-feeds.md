@@ -1,4 +1,4 @@
-Each feed is written once for every feed type ticked under **Write feed** in Settings, under the same name: FortiGate threat feeds into the `fortigate/` folder inside the export folder, and ModSecurity IP lists into its `modsecurity/` folder. The FortiGate files are written first. The two copies of a feed hold the same entries and differ only in their first line, which says which kind of file it is. The paths below name the `fortigate/` copy; the `modsecurity/` copy has the same name.
+Each feed is written once for every feed type ticked under **Write feed** on the **Feeds** tab of Settings, under the same name: FortiGate threat feeds into the `fortigate/` folder inside the export folder, and ModSecurity IP lists into its `modsecurity/` folder. The FortiGate files are written first. The two copies of a feed hold the same entries and differ only in their first line, which says which kind of file it is. The paths below name the `fortigate/` copy; the `modsecurity/` copy has the same name.
 
 A feed is plain text: a few `#` comment lines saying what it holds, the address family, when it was written (UTC), the number of entries, what your exceptions changed (only when they changed something) and the IPinfo attribution (the AbuseIPDB feed has none), then one network or address per line. File names carry no date, so writing a feed again replaces the file at the same path. When a file can't be written, the result line names it and any written before it. If a FortiGate file can't be written, the ModSecurity copies after it aren't written either.
 
@@ -11,7 +11,7 @@ If no feed type is ticked, **Write feed**, and **Export** while **Write the tick
 Search for the AS, then choose **Export**. Export writes every network for the AS, not only the rows on screen:
 
 - `AS{number}.txt`: a report with a table of networks, country and domain, and the IPinfo attribution at the foot.
-- `fortigate/AS{number}_ipv4.txt` and `fortigate/AS{number}_ipv6.txt`, or `fortigate/AS{number}.txt` when IPv4 and IPv6 are not split, and the same names in `modsecurity/`. The feed is written while **Write the ticked feed types with each ASN export** is on in Settings, once for each ticked feed type: **Fortigate threat feeds, in the fortigate folder** and **ModSecurity IP lists, in the modsecurity folder**.
+- `fortigate/AS{number}_ipv4.txt` and `fortigate/AS{number}_ipv6.txt`, or `fortigate/AS{number}.txt` when IPv4 and IPv6 are not split, and the same names in `modsecurity/`. The feed is written while **Write the ticked feed types with each ASN export** is on, on the **Feeds** tab of Settings, once for each ticked feed type: **Fortigate threat feeds, in the fortigate folder** and **ModSecurity IP lists, in the modsecurity folder**.
 
 ## From Google Cloud ranges
 
@@ -22,7 +22,7 @@ Google Cloud Lookup reads the ranges from `https://www.gstatic.com/ipranges/clou
 - `GoogleCloud_{region}_ipv4.txt` and `GoogleCloud_{region}_ipv6.txt`
 - `GoogleCloud_{region}_global_ipv4.txt` and `GoogleCloud_{region}_global_ipv6.txt` when global ranges were added to a region
 
-A family with no ranges writes no file. IPv6 ranges are left out when IPv6 is off in Settings.
+A family with no ranges writes no file. IPv6 ranges are left out when IPv6 is off on the **General** tab of Settings.
 
 **Tick all** and **Untick all**, on each cloud page, tick or untick every range in it. A large range ticked this way is still asked about when you write. After **Check ranges**, if the feed is saved, the ranges you ticked or unticked by hand when you last wrote it are ticked or unticked again, and the line under the list says how many (see [Saved feeds](Keeping-feeds-current#saved-feeds)).
 
@@ -56,8 +56,8 @@ AWS Lookup builds the same kind of feed from AWS's `ip-ranges.json`, the file AW
 
 ![The AbuseIPDB Blacklist page with example data: the facts row, the buttons and the offending networks by AS](images/abuseipdb-blacklist.png)
 
-- **Download blacklist** downloads the free blacklist (the 10,000 most reported addresses) and adds it to the list on this computer, without duplicates. With **Include IPv6 networks** off in Settings, it asks for IPv4 addresses only, so all 10,000 are IPv4. The free plan allows 5 downloads a day. The page shows how many are left; when none are, it says when the next can be sent, and pressing the button sends nothing.
-- **Write feed** writes `fortigate/AbuseIPDB_rolling_ipv4.txt` and `fortigate/AbuseIPDB_rolling_ipv6.txt`: the addresses listed in the days before the last download, as many days as Settings sets (30 by default), less every address your exceptions cover, and at most 131,072 a file (the most recently listed are kept). When a family has no addresses and its file exists, the file is rewritten with none, so a FortiGate or ModSecurity that reads it follows the list down to empty. With IPv6 off, an existing IPv6 file is emptied.
+- **Download blacklist** downloads the free blacklist (the 10,000 most reported addresses) and adds it to the list on this computer, without duplicates. With **Include IPv6 networks** off on the **General** tab of Settings, it asks for IPv4 addresses only, so all 10,000 are IPv4. The free plan allows 5 downloads a day. The page shows how many are left; when none are, it says when the next can be sent, and pressing the button sends nothing.
+- **Write feed** writes `fortigate/AbuseIPDB_rolling_ipv4.txt` and `fortigate/AbuseIPDB_rolling_ipv6.txt`: the addresses listed in the days before the last download, as many days as **Days of listings in the feed** sets on the **Feeds** tab of Settings (30 by default), less every address your exceptions cover, and at most 131,072 a file (the most recently listed are kept). When a family has no addresses and its file exists, the file is rewritten with none, so a FortiGate or ModSecurity that reads it follows the list down to empty. With IPv6 off, an existing IPv6 file is emptied.
 - **Retire feed**, after a confirmation, rewrites each AbuseIPDB feed file that exists with no addresses, in both `fortigate/` and `modsecurity/`, whatever is ticked, so a FortiGate or ModSecurity server matches none of them once it reads the file again. The list and the change history are kept, and the saved feed is marked retired, so **Refresh all** leaves it alone; the next **Write feed** fills the files again. To retire the list of a type you unticked, press **Retire feed** and then **Write feed**, which fills the ticked type's files again. **Clear list**, after a confirmation, removes every downloaded address from this computer; the download count, the API key and the feed files are kept.
 - **Offending networks** groups the listed addresses by AS using the IPinfo dataset, with each network's name, domain, address count and countries. It is a report, like the ASN report, so exceptions aren't applied. The search button on a row looks the AS up on **IPInfo Lookup**, where **Export** writes its feed. Right-click a row to open its AS on ipinfo.io, or choose **Copy AS number** to copy it.
 - The feed header names AbuseIPDB as the source and says the data is for your own firewalls only. AbuseIPDB's terms don't allow it to be republished, so serve the file only where your own firewalls read it.
@@ -70,9 +70,9 @@ Before an export or a feed is written, networks broader than the thresholds are 
 
 ## Exceptions
 
-**Exceptions**, on the **Settings** page, holds networks that no feed may block, such as your offices, payment providers, uptime monitors and partners. Type a network (`203.0.113.0/24`) or a single address (`203.0.113.7`) and a note on why, choose **Add**, then **Save exceptions**. A network typed with host bits set, such as `203.0.113.7/24`, is added as `203.0.113.0/24`, and the page says so.
+The **Exceptions** tab of Settings holds networks that no feed may block, such as your offices, payment providers, uptime monitors and partners. Type a network (`203.0.113.0/24`) or a single address (`203.0.113.7`) and a note on why, choose **Add**, then **Save**. A network typed with host bits set, such as `203.0.113.7/24`, is added as `203.0.113.0/24`, and the page says so.
 
-![The Settings page's Exceptions section with the network and note boxes and four example exceptions](images/settings-exceptions.png)
+![The Exceptions tab of Settings with the network and note boxes, four example exceptions, and Revert and Save at the foot](images/settings-exceptions.png)
 
 - Every feed, FortiGate or ModSecurity, from an ASN, a cloud provider or the AbuseIPDB blacklist, has the exceptions cut out before it is written (the AbuseIPDB feed leaves out each address an exception covers). A range that holds an exception is replaced, in its place in the feed, by the fewest networks that cover the rest of it (a `/16` less one address is 16 networks). A range that an exception covers is left out. The ASN report and the AbuseIPDB offending networks still list everything.
 - A feed that exceptions changed says so in its header, for example `# Exceptions: 2 ranges cut, 1 removed`, and the line under the results says how many were cut or removed. A feed that no exception touched is written exactly as it would be without them.
@@ -82,7 +82,7 @@ Before an export or a feed is written, networks broader than the thresholds are 
 
 ## Export folder
 
-Exports go to `Documents/PoorMansFeed` by default. You can choose another folder in Settings. Feeds already written to the earlier folder stay there and aren't updated, and the Settings page says so when you save. **Open folder** opens the export folder.
+Exports go to `Documents/PoorMansFeed` by default. You can choose another folder on the **General** tab of Settings. Feeds already written to the earlier folder stay there and aren't updated, and the Settings page says so when you save. **Open folder** opens the export folder.
 
 Inside it, FortiGate threat feeds go into the `fortigate` folder and ModSecurity IP lists into the `modsecurity` folder. Each folder is made by the first feed written into it, and the folder of a type that isn't ticked is left alone, except by **Retire feed**, on **Saved feeds** or **AbuseIPDB Blacklist**.
 

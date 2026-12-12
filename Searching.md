@@ -20,7 +20,7 @@ To find which cloud service and region an address belongs to, use [Cloud Address
 
 After an address search, **Check AbuseIPDB** in the results header sends that address to AbuseIPDB and shows its abuse confidence score for the last 30 days, with the number of reports, how many users made them and the date of the last one (UTC). Nothing is sent until you press it, and a private, reserved or documentation address is never sent.
 
-The first time, the app asks for your AbuseIPDB API key (you'll find it in your AbuseIPDB account under API) and keeps it like the IPinfo token. If AbuseIPDB doesn't accept the saved key, the app asks for a new one. The free tier allows 1,000 checks a day; when the limit is reached, the app says when it lifts. With IPv6 turned off in Settings, IPv6 addresses aren't searched, so they can't be checked either.
+The first time, the app asks for your AbuseIPDB API key (you'll find it in your AbuseIPDB account under API) and keeps it like the IPinfo token. If AbuseIPDB doesn't accept the saved key, the app asks for a new one. The free tier allows 1,000 checks a day; when the limit is reached, the app says when it lifts. With IPv6 turned off on the **General** tab of Settings, IPv6 addresses aren't searched, so they can't be checked either.
 
 ## Keeping the dataset up to date
 
