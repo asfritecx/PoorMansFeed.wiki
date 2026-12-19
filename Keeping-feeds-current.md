@@ -1,60 +1,57 @@
-Every feed you write is saved, so the app can write it again from the latest data. **Saved feeds**, in the list on the left, lists them, with **Refresh all**, which brings every saved feed up to date. **Change history**, under it, lists every address or network each write added or removed.
+Every feed you write is saved, so the app can write it again from the latest data. **Saved feeds**, in the list on the left, lists them, and its **Refresh all** brings them all up to date. **Change history**, under it, lists every address or network each write added or removed.
 
 ![The Saved feeds page after Refresh all, with five example feeds, one of each kind, one of them retired, and the next refresh named under Feeds](images/saved-feeds.png)
 
 ## Saved feeds
 
-A feed is saved each time it is written from its page: an ASN feed by **Export** on **IPInfo Lookup** (while **Write the ticked feed types with each ASN export** is on), a cloud feed by **Write feed** on **Google Cloud Lookup**, **Azure Lookup** or **AWS Lookup**, and the AbuseIPDB feed by **Write feed** on **AbuseIPDB Blacklist**. There is one saved feed for each feed file name, so writing the same feed again replaces its saved feed.
+A feed is saved each time you write it from its page: an ASN feed by **Export** on **IPInfo Lookup** (while **Write the ticked feed types with each ASN export** is on), any other by **Write feed**. Writing the same feed again replaces its saved feed.
 
-- A saved ASN feed keeps its AS number and your answers about its large ranges. A saved cloud feed keeps the provider and what you chose (the region, service tag, or service and region), the ranges you ticked or unticked by hand, and your answers about large ranges. A hand tick is one that differs from the default, in which only confirmed ranges start ticked.
-- The feed types and the IPv4, IPv6 and split switches aren't saved: every write, and every refresh, takes them from the **Feeds** tab of Settings.
-- Each row shows the feed's name (for an ASN feed, with the AS's name from the IPinfo dataset beside its number), its kind, **Retired** when it is retired, when it was last written, and when it was last refreshed (**Not refreshed yet** until then), or the result of the last **Refresh all**.
-- After **Check ranges** on a cloud page, the ticks you made by hand in the saved feed of the same name are applied to the list, and the line under it says so, for example "The saved feed's ticks were applied — 2 ranges ticked by hand". **Tick all** and **Untick all** put every range back the way you want it.
-- If a saved feed couldn't be updated, or a write couldn't be recorded in the change history, the write's result line starts by saying so. The feed files are written either way.
-- **Copy links**, on each row, puts the links to the feed's FortiGate files in your Azure Blob Storage container on the clipboard, for a FortiGate external connector (see [Copying the links for a firewall](Publishing-to-Azure-Blob-Storage#copying-the-links-for-a-firewall)).
+- **What is kept.** What you chose (the AS number, region, service or service tag), the ranges you ticked or unticked by hand, and your answers about large ranges.
+- **What isn't.** The feed types and the IPv4, IPv6 and split switches. Every write and refresh takes them from the **Feeds** tab of Settings.
+- **On a cloud page,** **Check ranges** applies the ticks you made by hand in the saved feed of the same name. **Tick all** and **Untick all** override them.
+- **Copy links**, on each row, gives you the links to the feed's files in Azure Blob Storage (see [Copying the links for a firewall](Publishing-to-Azure-Blob-Storage#copying-the-links-for-a-firewall)).
 
 ### Retire feed and Remove
 
-- **Retire feed**, after a confirmation, rewrites each of the feed's files in the export folder's `fortigate/` and `modsecurity/` folders, whatever is ticked, with no addresses, so a FortiGate or ModSecurity server matches none of them once it reads the file again. The files stay so until the feed is written again from its page; **Refresh all** leaves a retired feed alone. Its change history is kept. On **AbuseIPDB Blacklist**, **Retire feed** does the same for the AbuseIPDB feed. While an upload link is saved, the emptied files are uploaded to Blob Storage too.
-- **Remove**, after a confirmation, forgets the saved feed. Its files stay as they are and its change history is kept, but **Refresh all** no longer updates them. Writing the feed again from its page saves it again. Its files in a Blob Storage container stay too, and a firewall keeps using the last list it fetched, so retire a feed before you remove it.
-- **Retire feed** works in the export folder set now. Files a feed wrote to an earlier export folder aren't changed.
+Retire a feed before you remove it, so that your firewalls stop matching its addresses.
+
+- **Retire feed** rewrites the feed's files in `fortigate/` and `modsecurity/` with no addresses, whatever is ticked, so a FortiGate or ModSecurity server matches none of them once it reads the files again. They stay empty until you write the feed again from its page; **Refresh all** leaves them alone. Only files in the export folder set now are changed. **AbuseIPDB Blacklist** has the same button for its feed.
+- **Remove** forgets the saved feed, so **Refresh all** no longer updates it. Its files on this computer stay as they are. Writing the feed again from its page saves it again.
+
+Both keep the feed's change history. If you publish to Azure Blob Storage, they can also change the files in the container: see [Retiring before you remove a feed](Publishing-to-Azure-Blob-Storage#retiring-before-you-remove-a-feed).
 
 ## Refresh all
 
-**Refresh all**, at the top of **Saved feeds**, brings every saved feed up to date, in this order:
+**Refresh all**, at the top of **Saved feeds**, works in this order:
 
-1. It updates the IPinfo dataset when a new one is out and an ASN or cloud feed is saved. IPinfo allows 10 dataset downloads a day, and Refresh all keeps the last 3 for **Update dataset…**: past that it doesn't download, and the feeds use the dataset already there.
-2. It checks the Google Cloud, Azure and AWS files of the cloud feeds saved, as their pages do.
-3. It downloads the AbuseIPDB blacklist when the AbuseIPDB feed is saved and an AbuseIPDB key is saved, but only while that leaves you at least one download of the day and the last download is at least 6 hours old. Otherwise the feed uses the list already there.
-4. It writes each saved feed whose entries changed, in its own turn.
-5. While a Blob Storage upload link is saved, it uploads every saved feed's files whose bytes changed since their last upload, or whose last upload is more than a day old, so an upload that failed is tried again (see [When feeds are uploaded](Publishing-to-Azure-Blob-Storage#when-feeds-are-uploaded)).
+1. It updates the IPinfo dataset, when a new one is out and an ASN or cloud feed is saved. IPinfo allows 10 downloads a day, and Refresh all keeps the last 3 for **Update dataset…**.
+2. It checks the Google Cloud, Azure and AWS files that the saved cloud feeds use.
+3. It downloads the AbuseIPDB blacklist, when that feed and an AbuseIPDB key are saved, the last download is at least 6 hours old, and you would still have at least one download left that day.
+4. It writes each saved feed whose entries changed, or whose files were removed or changed by hand.
+5. It uploads the files to Blob Storage, if you set that up (see [When feeds are uploaded](Publishing-to-Azure-Blob-Storage#when-feeds-are-uploaded)).
 
-A refresh writes a cloud feed under the rules you wrote it with: confirmed ranges go in, a mixed range or one not in IPinfo goes in only if you ticked it by hand, and a large range keeps your answer. A new mixed, not-in-IPinfo or large range is left out, and the feed's result says how many new ranges it left out; tick them on the feed's page and write it to add them. A range gone from the source drops out. Refresh all writes no ASN report.
+When a download is held back or fails, the feeds use the data already there. Refresh all writes no ASN report.
 
-A feed whose entries didn't change isn't written again, and its files keep the header of their last change. A file removed or changed by hand is written again.
+**What goes into a cloud feed.** Confirmed ranges go in. A mixed range, or one not in IPinfo, goes in only if you ticked it by hand, and a large range keeps your answer. New mixed, not-in-IPinfo and large ranges are left out, and the feed's result says how many: to add them, tick them on the feed's page and write it. A range gone from the source drops out.
 
-- While it runs, the line under the list shows each step, and **Refresh all** becomes **Stop refresh**, which stops it and keeps the feeds already refreshed. The other pages don't write or check their sources meanwhile, the [dataset status](Searching#keeping-the-dataset-up-to-date) drop-down says **Refresh all is running** with its buttons off, and a cloud page waits for it to finish. A cloud page whose file the refresh updated checks its ranges again, and keeps your changes to ranges whose status didn't change.
-- When it ends, the line sums it up, for example `Refreshed 5 saved feeds: 2 changed, 2 unchanged, 1 skipped`, and adds what went wrong, such as a dataset that couldn't be updated. Each row shows its own result: **Changed** with the entries added and removed, **Unchanged**, **Skipped** or **Couldn't be refreshed**. Hold the pointer over the result to see why a feed was skipped or couldn't be refreshed. After an upload, the result adds **Uploaded**, **Already uploaded**, **Upload failed** or **Upload stopped**, and the pointer shows how the upload went.
-- Closing the app while Refresh all runs asks first. Closing stops it: a dataset update or a download under way is cancelled, no feed file is left half written, and the feeds already refreshed are saved.
+**While it runs,** the other pages can't write or check their sources. **Stop refresh** stops it and keeps the feeds already refreshed. Closing the app asks first, then stops it the same way; no file is left half written.
+
+**When it ends,** the line under the list sums it up and each row shows its own result. Hold the pointer over a result to see why a feed was skipped or couldn't be refreshed, or how its upload went.
 
 ### Refreshing while the app is open
 
 On the **Publishing** tab of Settings, tick **Refresh all while the app is open**, set **Hours between refreshes** (1 to 24, 6 by default) and choose **Save**. It is off by default.
 
-- A refresh comes one interval after the app opens, after this setting is saved, or after the last refresh ends, pressed or not. It runs only while the app is open, and the count starts again each time you open it.
-- The line under **Feeds** on **Saved feeds** names the next refresh in UTC, for example "next refresh 15:00 UTC", or says "refresh waiting for other work".
-- A refresh waits for other work to finish and for a moment after the computer wakes. While a cloud page holds checked ranges you haven't written, it waits too, but no more than an hour past its time.
-- The summary of a refresh that started on its own begins with "On schedule: ".
-- On a Mac, after a new version, the keychain can ask once for access when a refresh reads your IPinfo token or AbuseIPDB key. Choose **Always Allow**; until you answer, the refresh waits.
+- A refresh comes one interval after the app opens, this setting is saved or the last refresh ends. The line under **Feeds** on **Saved feeds** names the next one, in UTC.
+- It runs only while the app is open, and the count starts again each time you open it.
+- It waits for other work to finish. While a cloud page holds checked ranges you haven't written, it waits up to an hour past its time.
+- On a Mac, after a new version, the keychain can ask once for access to your IPinfo token or AbuseIPDB key. Choose **Always Allow**; until you answer, the refresh waits.
 
 ## Change history
 
-**Change history** lists every address or network each feed write added or removed: its **Entry**, **Change** (**Added** or **Removed**) and **Time**, over the **Feed**, the **Cause** and the **Reason**.
+**Change history** shows each entry a feed write added or removed, when, in which feed, and what caused it.
 
-- **Cause** is what made the change: **Written from its page**, **Refresh all** or **Retired**.
-- **Reason** says why an entry was removed, where the write can tell: **Exception**, **No longer in the source**, **No longer in the list** (the AbuseIPDB feed), **Left out at the write** (unticked, a large range not chosen, or past the AbuseIPDB feed's limit) or **Its family is switched off**.
-- Type an address (`203.0.113.7`) or a network (`203.0.113.0/24`) and choose **Search** (or press Enter) to find every change whose entry holds it or lies inside it. Narrow the list to one feed (**All feeds** shows every one) and a period: **Any time**, **Last 24 hours**, **Last 7 days** or **Last 30 days**.
-- The list shows at most 300 changes, and its summary says how many there are.
-- The history keeps changes for 365 days, and at most 256 MB of them: past that the oldest changes are trimmed, and the summary says up to which day.
-- **Clear history**, after a confirmation, deletes every recorded change. The saved feeds and their files are kept. It can't be undone.
-- The history is a record only: no write or refresh reads it to decide anything, and a history that can't be read or written never stops a feed write.
+- **Searching.** Type an address (`203.0.113.7`) or a network (`203.0.113.0/24`) and choose **Search** to find every change whose entry holds it or lies inside it. You can also narrow the list to one feed and a period.
+- **Reason** says why an entry was removed, where the write can tell. **Left out at the write** means it was unticked, a large range you didn't choose, or past the AbuseIPDB feed's limit.
+- **Limits.** The list shows at most 300 changes. The history keeps 365 days, and at most 256 MB: past that the oldest changes are trimmed.
+- **Clear history** deletes every recorded change and can't be undone. The saved feeds and their files are kept.
